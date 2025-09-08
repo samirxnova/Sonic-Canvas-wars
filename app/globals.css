@@ -1,0 +1,139 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated to primary colors only - red, blue, yellow */
+  --background: #000000; /* Pure black background */
+  --foreground: #ffffff; /* Pure white text */
+  --card: #1a1a1a; /* Dark gray for cards */
+  --card-foreground: #ffffff; /* White text on cards */
+  --popover: #1a1a1a; /* Dark gray popover background */
+  --popover-foreground: #ffffff; /* White popover text */
+  --primary: #0000ff; /* Pure blue primary */
+  --primary-foreground: #ffffff; /* White text on primary */
+  --secondary: #ff0000; /* Pure red secondary */
+  --secondary-foreground: #ffffff; /* White text on secondary */
+  --muted: #333333; /* Gray muted background */
+  --muted-foreground: #cccccc; /* Light gray muted text */
+  --accent: #ffff00; /* Pure yellow accent */
+  --accent-foreground: #000000; /* Black text on accent */
+  --destructive: #ff0000; /* Red for destructive */
+  --destructive-foreground: #ffffff; /* White text on destructive */
+  --border: #666666; /* Gray border */
+  --input: #2a2a2a; /* Dark gray input background */
+  --ring: #0000ff; /* Blue focus ring */
+  --chart-1: #0000ff; /* Blue for charts */
+  --chart-2: #ff0000; /* Red for charts */
+  --chart-3: #ffff00; /* Yellow for charts */
+  --chart-4: #00ff00; /* Green for charts */
+  --chart-5: #ff00ff; /* Magenta for charts */
+  /* Removed radius - set to 0 for sharp edges */
+  --radius: 0;
+  --sidebar: #1a1a1a; /* Dark sidebar */
+  --sidebar-foreground: #ffffff; /* White sidebar text */
+  --sidebar-primary: #0000ff; /* Blue sidebar primary */
+  --sidebar-primary-foreground: #ffffff; /* White text on sidebar primary */
+  --sidebar-accent: #ff0000; /* Red sidebar accent */
+  --sidebar-accent-foreground: #ffffff; /* White text on sidebar accent */
+  --sidebar-border: #666666; /* Gray sidebar border */
+  --sidebar-ring: #0000ff; /* Blue sidebar focus ring */
+}
+
+.dark {
+  /* Updated dark mode to use same primary colors */
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #1a1a1a;
+  --card-foreground: #ffffff;
+  --popover: #1a1a1a;
+  --popover-foreground: #ffffff;
+  --primary: #0000ff;
+  --primary-foreground: #ffffff;
+  --secondary: #ff0000;
+  --secondary-foreground: #ffffff;
+  --muted: #333333;
+  --muted-foreground: #cccccc;
+  --accent: #ffff00;
+  --accent-foreground: #000000;
+  --destructive: #ff0000;
+  --destructive-foreground: #ffffff;
+  --border: #666666;
+  --input: #2a2a2a;
+  --ring: #0000ff;
+  --chart-1: #0000ff;
+  --chart-2: #ff0000;
+  --chart-3: #ffff00;
+  --chart-4: #00ff00;
+  --chart-5: #ff00ff;
+  --sidebar: #1a1a1a;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #0000ff;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ff0000;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #666666;
+  --sidebar-ring: #0000ff;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  /* Set all radius values to 0 for sharp edges */
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  /* Removed neon glow effects and gradients */
+  .pixel-border {
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+  }
+  /* Added grid-cols-50 utility for 50x50 pixel grid */
+  .grid-cols-50 {
+    grid-template-columns: repeat(50, minmax(0, 1fr));
+  }
+}
